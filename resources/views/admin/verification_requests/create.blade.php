@@ -1,0 +1,35 @@
+@extends('layouts.admin')
+
+@section('content')
+<div class="py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="md:flex md:items-center md:justify-between mb-6">
+            <div class="flex-1 min-w-0">
+                <h1 class="text-2xl font-semibold text-gray-900">Create Verification Request</h1>
+                <p class="mt-1 text-sm text-gray-500">Create a new verification request for a user.</p>
+            </div>
+            <div class="mt-4 flex md:mt-0 md:ml-4">
+                <a href="{{ route('admin.verification-requests.index') }}" 
+                   class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Back to List
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <form method="POST" action="{{ route('admin.verification-requests.store') }}" enctype="multipart/form-data">
+                @csrf
+                <div class="px-4 py-5 sm:p-6">
+                    @include('admin.verification_requests._form')
+                </div>
+                <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                    <button type="submit" 
+                            class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Create Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection

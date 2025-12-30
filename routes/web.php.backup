@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ShipmentController;
+use App\Http\Controllers\Admin\ProductTagController;
+use App\Http\Controllers\Admin\RestockHistoryController;
+use App\Http\Controllers\Admin\PaymentController;
+
+// Root route - redirect to admin login
+Route::get('/', function () {
+    return redirect('/admin/login');
+});
+
+// Admin routes
+Route::prefix('admin')->name('admin.')->group(function () {
+    
+    // Login routes (accessible to all)
+    Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [LoginController::class, 'login'])->name('login.post');
+    
+    // ALL protected routes
+    Route::middleware(['web', 'auth'])->group(function () {
+        // Dashboard
+        Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        
+        // Logout
+        Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+        
+        // Resource routes
+        Route::resource('products', ProductController::class);
+        Route::resource('users', UserController::class);
+        Route::resource('categories', CategoryController::class);
+        Route::resource('tags', TagController::class);
+        Route::resource('orders', OrderController::class);
+        Route::resource('shipments', ShipmentController::class);
+        Route::resource('product-tags', ProductTagController::class)->except(['show']);
+        Route::post('product-tags/remove-by-attributes', [ProductTagController::class, 'removeByAttributes'])
+            ->name('product-tags.remove_by_attributes');
+        Route::resource('restock-histories', RestockHistoryController::class)->except(['edit', 'update']);
+        Route::resource('payments', PaymentController::class);
+    });
+});
+
+// Add this fallback route for the login redirect issue
+Route::get('/login', function () {
+    return redirect('/admin/login');
+});
