@@ -7,21 +7,22 @@
 <style>
     /* Main Container */
     .main-container {
-        max-width: 1200px;
+        max-width: 100%;
         margin: 0 auto;
-        padding: 2rem 1rem;
+        padding: 2rem ;
         min-height: 100vh;
     }
 
     /* Form Container Styles */
     .form-container {
+        width: 100%;
         background: white;
         border-radius: 20px;
         box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
         border: 3px solid #93c5fd;
         overflow: hidden;
         padding: 3rem;
-        max-width: 800px;
+        max-width: 100%;
         margin: 0 auto;
         position: relative;
         animation: fadeIn 0.8s ease-out;

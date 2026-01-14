@@ -14,7 +14,7 @@
     // Query users with search functionality
     $users = User::when($search, function($query) use ($search) {
         return $query->where(function($q) use ($search) {
-            $q->where('name', 'like', "%{$search}%")
+            $q->where('full_name', 'like', "%{$search}%")
               ->orWhere('email', 'like', "%{$search}%")
               ->orWhere('phone', 'like', "%{$search}%");
         });
@@ -25,6 +25,317 @@
 @endphp
 
 <style>
+    /* ==================== */
+    /* DARK THEME OVERRIDES */
+    /* ==================== */
+    [data-theme="dark"] .page-header {
+        border-bottom: 2px solid #444;
+    }
+
+    [data-theme="dark"] .page-title {
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .users-table {
+        background: #1a1d23;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .table {
+        color: #f0f0f0;
+        background: #1a1d23;
+    }
+
+    [data-theme="dark"] .table thead th {
+        color: #b0b0b0;
+        border-bottom: 1px solid #444;
+        background: #2a2d33;
+    }
+
+    [data-theme="dark"] .table tbody td {
+        color: #f0f0f0;
+        border-bottom: 1px solid #333;
+        background: #1a1d23;
+    }
+
+    [data-theme="dark"] .table tbody tr:hover td {
+        background: #2a2d33;
+    }
+
+    [data-theme="dark"] .user-avatar {
+        border: 2px solid #555;
+    }
+
+    [data-theme="dark"] .avatar-initials {
+        border: 2px solid #555;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    [data-theme="dark"] .badge-verified {
+        background: rgba(28, 200, 138, 0.2);
+        color: #1cc88a;
+    }
+
+    [data-theme="dark"] .badge-pending {
+        background: rgba(255, 193, 7, 0.2);
+        color: #ffc107;
+    }
+
+    [data-theme="dark"] .badge-banned {
+        background: rgba(231, 74, 59, 0.2);
+        color: #f47a6a;
+    }
+
+    [data-theme="dark"] .badge-active {
+        background: rgba(28, 200, 138, 0.2);
+        color: #1cc88a;
+    }
+
+    [data-theme="dark"] .badge-inactive {
+        background: rgba(108, 117, 125, 0.2);
+        color: #adb5bd;
+    }
+
+    [data-theme="dark"] .action-btn {
+        border: 1px solid #555;
+        color: #b0b0b0;
+        background: #2a2d33;
+    }
+
+    [data-theme="dark"] .action-btn:hover {
+        background-color: #3a3d43;
+        border-color: #666;
+        color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .action-dot {
+        background-color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .action-btn:hover .action-dot {
+        background-color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .custom-dropdown-menu {
+        background-color: #2a2d33;
+        border: 1px solid #555;
+        color: #f0f0f0;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] .custom-dropdown-item {
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item:hover {
+        background-color: #3a3d43;
+        color: #ffffff;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item.text-danger {
+        color: #ff6b6b !important;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item.text-success {
+        color: #1cc88a !important;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item.text-danger:hover {
+        background-color: rgba(255, 107, 107, 0.1);
+    }
+
+    [data-theme="dark"] .custom-dropdown-item.text-success:hover {
+        background-color: rgba(28, 200, 138, 0.1);
+    }
+
+    [data-theme="dark"] .aurora-pagination {
+        background: #2a2d33;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="dark"] .pagination-info {
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .pagination-info .highlight {
+        color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .pagination-btn {
+        background: #1a1d23;
+        border: 1px solid #444;
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .pagination-btn:hover {
+        background: #3a3d43;
+        border-color: #8ba1f5;
+        color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .pagination-btn.active {
+        background: #4e73df;
+        border-color: #4e73df;
+        color: white;
+    }
+
+    [data-theme="dark"] .pagination-btn.active:hover {
+        background: #2e59d9;
+        border-color: #2e59d9;
+        color: white;
+    }
+
+    [data-theme="dark"] .pagination-btn.disabled {
+        color: #666;
+        border-color: #333;
+        background: #1a1d23;
+    }
+
+    [data-theme="dark"] .pagination-dots {
+        color: #666;
+    }
+
+    [data-theme="dark"] .perpage-label {
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .perpage-select {
+        background: #1a1d23;
+        border: 1px solid #444;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .perpage-select:focus {
+        border-color: #8ba1f5;
+        box-shadow: 0 0 0 3px rgba(139, 161, 245, 0.1);
+    }
+
+    [data-theme="dark"] .search-input {
+        border: 2px solid #555;
+        background: #2a2d33;
+        color: #f0f0f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="dark"] .search-input:focus {
+        border-color: #8ba1f5;
+        box-shadow: 0 2px 15px rgba(139, 161, 245, 0.2);
+    }
+
+    [data-theme="dark"] .search-input::placeholder {
+        color: #888;
+    }
+
+    [data-theme="dark"] .search-btn {
+        background: #4e73df;
+    }
+
+    [data-theme="dark"] .search-btn:hover {
+        background: #2e59d9;
+    }
+
+    [data-theme="dark"] .clear-search-btn {
+        color: #888;
+    }
+
+    [data-theme="dark"] .clear-search-btn:hover {
+        color: #ff6b6b;
+    }
+
+    [data-theme="dark"] .search-results-info {
+        background: #2a2d33;
+        border-left: 4px solid #8ba1f5;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .results-count {
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .clear-all-btn {
+        border: 1px solid #ff6b6b;
+        color: #ff6b6b;
+    }
+
+    [data-theme="dark"] .clear-all-btn:hover {
+        background: #ff6b6b;
+        color: white;
+    }
+
+    [data-theme="dark"] .user-modal-content {
+        background: #2a2d33;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .loading-spinner {
+        background: rgba(26, 29, 35, 0.8);
+    }
+
+    [data-theme="dark"] .spinner {
+        border: 4px solid #2a2d33;
+        border-top: 4px solid #8ba1f5;
+    }
+
+    [data-theme="dark"] .text-center.text-muted {
+        color: #b0b0b0 !important;
+    }
+
+    [data-theme="dark"] .btn-create {
+        background-color: #4e73df;
+        color: white;
+    }
+
+    [data-theme="dark"] .btn-create:hover {
+        background-color: #2e59d9;
+    }
+
+    [data-theme="dark"] .fas.fa-envelope,
+    [data-theme="dark"] .fas.fa-phone {
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] hr {
+        border-color: #444;
+    }
+
+    [data-theme="dark"] .user-modal-content button[type="button"]:not(.btn-danger) {
+        background: #1a1d23;
+        border-color: #444;
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .user-modal-content button[type="button"]:not(.btn-danger):hover {
+        background: #2a2d33;
+        border-color: #666;
+    }
+
+    [data-theme="dark"] .user-modal-content textarea {
+        background: #1a1d23;
+        border-color: #444;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .user-modal-content textarea::placeholder {
+        color: #888;
+    }
+
+    [data-theme="dark"] .user-modal-content label {
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .user-modal-content p {
+        color: #b0b0b0;
+    }
+
+    /* Modal backdrop for dark theme */
+    [data-theme="dark"] .user-modal {
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    /* ==================== */
+    /* ORIGINAL CODE BELOW */
+    /* ==================== */
+
     /* PAGE HEADER */
     .page-header {
         display: flex;
@@ -36,7 +347,7 @@
     }
 
     .page-title {
-        font-size: 24px;
+        font-size: 18px;
         font-weight: 600;
         color: #333;
         margin: 0;
@@ -45,7 +356,7 @@
     .btn-create {
         background-color: #4e73df;
         color: white;
-        padding: 10px 18px;
+        padding: 8px 16px;
         border-radius: 6px;
         font-weight: 600;
         border: none;
@@ -53,6 +364,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        font-size: 13px;
     }
 
     .btn-create:hover {
@@ -77,6 +389,7 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
+        font-size: 13px;
     }
 
     /* Round top-left and top-right corners of the table */
@@ -99,16 +412,16 @@
 
     /* IMAGE */
     .user-avatar {
-        width: 48px;
-        height: 48px;
+        width: 40px;
+        height: 40px;
         object-fit: cover;
         border-radius: 50%;
         border: 2px solid #ddd;
     }
 
     .avatar-initials {
-        width: 48px;
-        height: 48px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -116,7 +429,7 @@
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
         font-weight: 700;
-        font-size: 18px;
+        font-size: 14px;
         border: 2px solid #ddd;
     }
 
@@ -124,27 +437,45 @@
     .badge-verified {
         background: #e8f7ee;
         color: #1cc88a;
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: 12px;
-        font-size: 12px;
+        font-size: 10px;
         font-weight: 600;
     }
 
     .badge-pending {
         background: #fff3cd;
         color: #856404;
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: 12px;
-        font-size: 12px;
+        font-size: 10px;
         font-weight: 600;
     }
 
     .badge-banned {
         background: #fdecea;
         color: #e74a3b;
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: 12px;
-        font-size: 12px;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .badge-active {
+        background: #e8f7ee;
+        color: #1cc88a;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .badge-inactive {
+        background: #f8f9fa;
+        color: #6c757d;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 10px;
         font-weight: 600;
     }
 
@@ -153,16 +484,16 @@
         background: transparent;
         border: 1px solid #dee2e6;
         border-radius: 4px;
-        font-size: 20px;
+        font-size: 16px;
         color: #6c757d;
         cursor: pointer;
         display: flex;
         align-items: center;
         gap: 3px;
-        padding: 5px 10px;
+        padding: 4px 8px;
         transition: all 0.2s;
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         justify-content: center;
     }
 
@@ -173,8 +504,8 @@
     }
 
     .action-dot {
-        width: 4px;
-        height: 4px;
+        width: 3px;
+        height: 3px;
         background-color: #6c757d;
         border-radius: 50%;
     }
@@ -195,10 +526,10 @@
         top: 100%;
         z-index: 9999;
         display: none;
-        min-width: 160px;
-        padding: 8px 0;
+        min-width: 150px;
+        padding: 6px 0;
         margin: 2px 0 0;
-        font-size: 14px;
+        font-size: 12px;
         color: #212529;
         text-align: left;
         list-style: none;
@@ -224,7 +555,7 @@
     .custom-dropdown-item {
         display: block;
         width: 100%;
-        padding: 8px 16px;
+        padding: 6px 12px;
         clear: both;
         font-weight: 400;
         color: #212529;
@@ -235,6 +566,7 @@
         border: 0;
         cursor: pointer;
         transition: background-color 0.2s;
+        font-size: 12px;
     }
 
     .custom-dropdown-item:hover {
@@ -260,9 +592,10 @@
     }
 
     .custom-dropdown-item i {
-        width: 16px;
-        margin-right: 8px;
+        width: 14px;
+        margin-right: 6px;
         text-align: center;
+        font-size: 11px;
     }
 
     /* AURORA-STYLE PAGINATION */
@@ -270,19 +603,19 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 30px;
-        padding: 20px;
+        margin-top: 25px;
+        padding: 15px;
         background: #fff;
         border-radius: 12px;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
 
     .pagination-info {
-        font-size: 14px;
+        font-size: 12px;
         color: #6c757d;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
     }
 
     .pagination-info .highlight {
@@ -293,20 +626,20 @@
     .pagination-controls {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
     }
 
     .pagination-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         border: 1px solid #e0e0e0;
         border-radius: 8px;
         background: #fff;
         color: #6c757d;
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 500;
         cursor: pointer;
         transition: all 0.2s;
@@ -339,34 +672,34 @@
     }
 
     .pagination-btn i {
-        font-size: 12px;
+        font-size: 10px;
     }
 
     .pagination-dots {
         color: #adb5bd;
-        font-size: 14px;
+        font-size: 12px;
         padding: 0 4px;
     }
 
     .pagination-perpage {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-left: 20px;
+        gap: 6px;
+        margin-left: 15px;
     }
 
     .perpage-label {
-        font-size: 14px;
+        font-size: 12px;
         color: #6c757d;
     }
 
     .perpage-select {
-        padding: 8px 12px;
+        padding: 6px 10px;
         border: 1px solid #e0e0e0;
         border-radius: 6px;
         background: #fff;
         color: #333;
-        font-size: 14px;
+        font-size: 12px;
         cursor: pointer;
         transition: all 0.2s;
     }
@@ -382,7 +715,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
     }
 
     .search-box {
@@ -392,10 +725,10 @@
 
     .search-input {
         width: 100%;
-        padding: 12px 45px 12px 20px;
+        padding: 10px 40px 10px 16px;
         border: 2px solid #e0e0e0;
         border-radius: 10px;
-        font-size: 15px;
+        font-size: 13px;
         background: white;
         transition: all 0.3s ease;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -409,6 +742,7 @@
 
     .search-input::placeholder {
         color: #9e9e9e;
+        font-size: 13px;
     }
 
     .search-btn {
@@ -416,7 +750,7 @@
         right: 0;
         top: 0;
         height: 100%;
-        width: 50px;
+        width: 45px;
         background: #4e73df;
         border: none;
         border-radius: 0 10px 10px 0;
@@ -426,6 +760,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 13px;
     }
 
     .search-btn:hover {
@@ -434,15 +769,15 @@
 
     .clear-search-btn {
         position: absolute;
-        right: 50px;
+        right: 45px;
         top: 50%;
         transform: translateY(-50%);
         background: none;
         border: none;
         color: #9e9e9e;
         cursor: pointer;
-        font-size: 18px;
-        padding: 5px;
+        font-size: 14px;
+        padding: 4px;
         opacity: 0;
         transition: all 0.2s ease;
     }
@@ -458,12 +793,13 @@
     .search-results-info {
         background: #f8f9fa;
         border-radius: 8px;
-        padding: 10px 15px;
-        margin-bottom: 20px;
+        padding: 8px 12px;
+        margin-bottom: 16px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-left: 4px solid #4e73df;
+        font-size: 13px;
     }
 
     .results-count {
@@ -475,9 +811,9 @@
         background: none;
         border: 1px solid #dc3545;
         color: #dc3545;
-        padding: 5px 12px;
+        padding: 4px 10px;
         border-radius: 4px;
-        font-size: 13px;
+        font-size: 11px;
         cursor: pointer;
         transition: all 0.2s ease;
         text-decoration: none;
@@ -500,15 +836,19 @@
         z-index: 9999;
         justify-content: center;
         align-items: center;
+        padding: 20px;
     }
 
     .user-modal-content {
         background: white;
         border-radius: 12px;
-        padding: 2rem;
+        padding: 1.5rem;
         width: 90%;
         max-width: 500px;
         box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        font-size: 13px;
+        max-height: 90vh;
+        overflow-y: auto;
     }
 
     /* Loading Spinner */
@@ -526,10 +866,10 @@
     }
 
     .spinner {
-        width: 50px;
-        height: 50px;
-        border: 5px solid #f3f3f3;
-        border-top: 5px solid #4e73df;
+        width: 45px;
+        height: 45px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #4e73df;
         border-radius: 50%;
         animation: spin 1s linear infinite;
     }
@@ -543,7 +883,7 @@
     @media (max-width: 768px) {
         .top-controls {
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
             align-items: stretch;
         }
 
@@ -553,7 +893,7 @@
 
         .aurora-pagination {
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
             align-items: stretch;
         }
 
@@ -564,7 +904,7 @@
 
         .pagination-perpage {
             margin-left: 0;
-            margin-top: 10px;
+            margin-top: 8px;
             justify-content: center;
         }
     }
@@ -573,7 +913,7 @@
 <div class="container-fluid">
     {{-- HEADER --}}
     <div class="page-header">
-        <h1 class="page-title">All Users Are Found Here </h1>
+        <h1 class="page-title">All Users Are Found Here</h1>
     </div>
 
     {{-- SEARCH BAR AND ADD BUTTON --}}
@@ -635,18 +975,18 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>User</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Status</th>
-                    <th width="80">Action</th>
+                    <th style="font-size: 13px;">User</th>
+                    <th style="font-size: 13px;">Email</th>
+                    <th style="font-size: 13px;">Phone</th>
+                    <th style="font-size: 13px;">Status</th>
+                    <th width="80" style="font-size: 13px;">Action</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($users as $user)
                     <tr>
                         <td>
-                            <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
                                 @php
                                     // Try multiple possible image field names
                                     $imageField = null;
@@ -704,37 +1044,47 @@
                                 @endif
 
                                 <div style="display: flex; flex-direction: column;">
-                                    <strong>{{ $user->full_name }}</strong>
+                                    <strong style="font-size: 13px;">{{ $user->full_name }}</strong>
                                 </div>
                             </div>
                         </td>
 
                         <td>
-                            <div style="display: flex; align-items: center; gap: 8px;">
-                                <i class="fas fa-envelope" style="color: #6c757d; font-size: 14px;"></i>
-                                {{ $user->email }}
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <i class="fas fa-envelope" style="color: #6c757d; font-size: 12px;"></i>
+                                <span style="font-size: 13px;">{{ $user->email }}</span>
                             </div>
                         </td>
 
                         <td>
-                            <div style="display: flex; align-items: center; gap: 8px;">
-                                <i class="fas fa-phone" style="color: #6c757d; font-size: 14px;"></i>
-                                {{ $user->phone ?? 'N/A' }}
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <i class="fas fa-phone" style="color: #6c757d; font-size: 12px;"></i>
+                                <span style="font-size: 13px;">{{ $user->phone ?? 'N/A' }}</span>
                             </div>
                         </td>
 
                         <td>
-                            @if($user->is_banned)
+                            @if($user->status === 'banned')
                                 <span class="badge-banned">
-                                    <i class="fas fa-user-slash"></i> Banned
+                                    <i class="fas fa-user-slash" style="font-size: 10px;"></i> Banned
                                 </span>
-                            @elseif($user->is_verified)
-                                <span class="badge-verified">
-                                    <i class="fas fa-check-circle"></i> Verified
+                            @elseif($user->status === 'active')
+                                @if($user->is_verified)
+                                    <span class="badge-verified">
+                                        <i class="fas fa-check-circle" style="font-size: 10px;"></i> Verified
+                                    </span>
+                                @else
+                                    <span class="badge-active">
+                                        <i class="fas fa-circle" style="font-size: 10px;"></i> Active
+                                    </span>
+                                @endif
+                            @elseif($user->status === 'inactive')
+                                <span class="badge-inactive">
+                                    <i class="fas fa-clock" style="font-size: 10px;"></i> Inactive
                                 </span>
                             @else
                                 <span class="badge-pending">
-                                    <i class="fas fa-clock"></i> Pending
+                                    <i class="fas fa-clock" style="font-size: 10px;"></i> Pending
                                 </span>
                             @endif
                         </td>
@@ -749,33 +1099,43 @@
                                 </button>
 
                                 <div class="custom-dropdown-menu" id="dropdown-menu-{{ $user->id }}">
-                                    <a class="custom-dropdown-item" href="javascript:viewUser({{ $user->id }})">
+                                    <a class="custom-dropdown-item" href="{{ route('admin.users.show', $user->id) }}">
                                         <i class="fas fa-eye"></i> View Details
                                     </a>
 
-                                    <a class="custom-dropdown-item" href="javascript:editUser({{ $user->id }})">
+                                    <a class="custom-dropdown-item" href="{{ route('admin.users.edit', $user->id) }}">
                                         <i class="fas fa-edit"></i> Edit
                                     </a>
 
-                                    @if($user->is_banned)
+                                    @if($user->status === 'banned')
                                         <button type="button" class="custom-dropdown-item text-success" onclick="unbanUser({{ $user->id }})">
                                             <i class="fas fa-user-check"></i> Unban User
                                         </button>
                                     @else
-                                        <button type="button" class="custom-dropdown-item text-danger" onclick="showBanModal({{ $user->id }})">
+                                        <button type="button" class="custom-dropdown-item text-danger" onclick="showBanModal({{ $user->id }}, '{{ addslashes($user->full_name) }}')">
                                             <i class="fas fa-user-slash"></i> Ban User
                                         </button>
                                     @endif
+
+                                    <hr style="margin: 6px 0; border-color: #e9ecef;">
+
+                                    <form method="POST" action="{{ route('admin.users.destroy', $user->id) }}" class="d-inline" id="delete-form-{{ $user->id }}" onsubmit="return confirmDelete(event, {{ $user->id }})">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="custom-dropdown-item text-danger" style="width: 100%; text-align: left;">
+                                            <i class="fas fa-trash"></i> Delete User
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-4">
+                        <td colspan="5" class="text-center text-muted py-4" style="font-size: 13px;">
                             @if(request()->has('search'))
                                 No users found matching "{{ request('search') }}"
-                                <a href="{{ route('admin.users.index') }}" class="d-block mt-2">Clear search</a>
+                                <a href="{{ route('admin.users.index') }}" class="d-block mt-2" style="font-size: 12px;">Clear search</a>
                             @else
                                 No users found
                             @endif
@@ -866,31 +1226,31 @@
 <div class="user-modal" id="banModal">
     <div class="user-modal-content">
         <div style="margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.5rem; font-weight: 700; color: #333; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.75rem;">
-                <i class="fas fa-exclamation-triangle" style="color: #e74a3b;"></i>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: #333; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                <i class="fas fa-exclamation-triangle" style="color: #e74a3b; font-size: 0.9rem;"></i>
                 Ban User
             </h3>
-            <p style="color: #6c757d; font-size: 0.875rem; margin: 0;">
+            <p style="color: #6c757d; font-size: 0.75rem; margin: 0;">
                 Please provide a reason for banning this user. This action will restrict their access to the platform.
             </p>
         </div>
 
-        <form id="banForm" action="" method="POST">
+        <form id="banForm" method="POST">
             @csrf
             <input type="hidden" name="user_id" id="banUserId">
 
             <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.875rem; font-weight: 600; color: #333; margin-bottom: 0.5rem;">
-                    <i class="fas fa-comment-dots mr-2" style="color: #4e73df;"></i>
+                <label style="display: block; font-size: 0.75rem; font-weight: 600; color: #333; margin-bottom: 0.5rem;">
+                    <i class="fas fa-comment-dots mr-2" style="color: #4e73df; font-size: 0.75rem;"></i>
                     Ban Reason
                 </label>
                 <textarea id="banReason"
                           name="reason"
                           rows="4"
-                          style="width: 100%; padding: 0.75rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.875rem; color: #333; resize: vertical; transition: all 0.2s;"
+                          style="width: 100%; padding: 0.75rem; border: 1px solid #dee2e6; border-radius: 6px; font-size: 0.75rem; color: #333; resize: vertical; transition: all 0.2s;"
                           placeholder="Enter the reason for banning this user..."
                           required></textarea>
-                <p style="margin-top: 0.5rem; font-size: 0.75rem; color: #6b7280;">
+                <p style="margin-top: 0.5rem; font-size: 0.65rem; color: #6b7280;">
                     This reason will be visible to the user and recorded in the moderation logs.
                 </p>
             </div>
@@ -898,16 +1258,16 @@
             <div style="display: flex; justify-content: flex-end; gap: 1rem;">
                 <button type="button"
                         onclick="closeBanModal()"
-                        style="padding: 0.75rem 1.5rem; border: 1px solid #dee2e6; border-radius: 6px; background: white; color: #6b7280; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s;"
+                        style="padding: 0.75rem 1.5rem; border: 1px solid #dee2e6; border-radius: 6px; background: white; color: #6b7280; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s;"
                         onmouseover="this.style.backgroundColor='#f9fafb'; this.style.borderColor='#9ca3af';"
                         onmouseout="this.style.backgroundColor='white'; this.style.borderColor='#dee2e6';">
                     Cancel
                 </button>
                 <button type="submit"
-                        style="padding: 0.75rem 1.5rem; border: none; border-radius: 6px; background: #e74a3b; color: white; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;"
+                        style="padding: 0.75rem 1.5rem; border: none; border-radius: 6px; background: #e74a3b; color: white; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;"
                         onmouseover="this.style.backgroundColor='#c82333';"
                         onmouseout="this.style.backgroundColor='#e74a3b';">
-                    <i class="fas fa-ban"></i>
+                    <i class="fas fa-ban" style="font-size: 0.75rem;"></i>
                     Ban User
                 </button>
             </div>
@@ -919,8 +1279,92 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
+// ========================
+// THEME MANAGEMENT SYSTEM
+// ========================
+(function() {
+    // Check saved theme or system preference
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    // Determine initial theme
+    let initialTheme = 'light';
+    if (savedTheme) {
+        initialTheme = savedTheme;
+    } else if (systemPrefersDark) {
+        initialTheme = 'dark';
+    }
+
+    // Apply theme
+    document.documentElement.setAttribute('data-theme', initialTheme);
+
+    // Theme toggle function
+    window.toggleTheme = function() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+
+        // Update SweetAlert2 theme if modal is open
+        if (Swal.isVisible()) {
+            Swal.close();
+        }
+    };
+})();
+
+// ========================
+// DARK THEME ADJUSTMENTS
+// ========================
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to apply dark theme specific adjustments
+    function applyDarkThemeAdjustments() {
+        // Update SweetAlert2 configuration for dark theme
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        if (currentTheme === 'dark') {
+            // Update SweetAlert2 defaults for dark theme
+            Object.assign(Swal, {
+                customClass: {
+                    popup: 'rounded-xl shadow-lg p-6 bg-gray-800 text-white',
+                    title: 'text-white',
+                    htmlContainer: 'text-gray-300',
+                    confirmButton: 'px-5 py-2 font-semibold text-white rounded-lg bg-blue-600 hover:bg-blue-700',
+                    cancelButton: 'px-5 py-2 font-semibold text-gray-300 rounded-lg border border-gray-600 hover:bg-gray-700'
+                }
+            });
+        }
+    }
+
+    // Apply initial adjustments
+    applyDarkThemeAdjustments();
+
+    // Listen for theme changes
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'data-theme') {
+                applyDarkThemeAdjustments();
+
+                // Force SweetAlert2 to reinitialize with new theme
+                if (Swal.isVisible()) {
+                    Swal.close();
+                }
+            }
+        });
+    });
+
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+    });
+});
+
+// ========================
+// ORIGINAL FUNCTIONS
+// ========================
+
 // Toggle dropdown for 3-dot menu with edge detection
 function toggleDropdown(button, userId) {
     const dropdownMenu = document.getElementById(`dropdown-menu-${userId}`);
@@ -1029,6 +1473,14 @@ document.addEventListener('DOMContentLoaded', function() {
             clearSearchBtn.style.opacity = searchInput.value ? '1' : '0';
         }
     }
+
+    // Add CSRF token to all fetch requests
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ||
+                      document.querySelector('input[name="_token"]')?.value;
+
+    if (csrfToken) {
+        window.csrfToken = csrfToken;
+    }
 });
 
 // Update items per page with loading indicator
@@ -1040,18 +1492,8 @@ function updatePerPage(value) {
     window.location.href = url.toString();
 }
 
-// View user details
-function viewUser(userId) {
-    window.location.href = `/admin/users/${userId}`;
-}
-
-// Edit user
-function editUser(userId) {
-    window.location.href = `/admin/users/${userId}/edit`;
-}
-
 // Show ban modal
-function showBanModal(userId) {
+function showBanModal(userId, userName) {
     const modal = document.getElementById('banModal');
     const form = document.getElementById('banForm');
     const userIdInput = document.getElementById('banUserId');
@@ -1059,10 +1501,26 @@ function showBanModal(userId) {
     if (modal && form && userIdInput) {
         // Set user ID in form
         userIdInput.value = userId;
+
+        // Set form action
         form.action = `/admin/users/${userId}/ban`;
+
+        // Clear previous reason
+        document.getElementById('banReason').value = '';
+
+        // Update modal title with user name
+        const title = modal.querySelector('h3');
+        if (title) {
+            title.innerHTML = `<i class="fas fa-exclamation-triangle" style="color: #e74a3b; font-size: 0.9rem;"></i> Ban ${userName}`;
+        }
 
         // Show modal
         modal.style.display = 'flex';
+
+        // Focus on reason textarea
+        setTimeout(() => {
+            document.getElementById('banReason').focus();
+        }, 100);
 
         // Close any open dropdowns
         document.querySelectorAll('.custom-dropdown-menu').forEach(menu => {
@@ -1081,77 +1539,235 @@ function closeBanModal() {
     if (banReason) banReason.value = '';
 }
 
-// Ban user (submit form)
-const banForm = document.getElementById('banForm');
-if (banForm) {
-    banForm.addEventListener('submit', function(e) {
-        e.preventDefault();
+// Handle ban form submission
+document.getElementById('banForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
 
-        showLoading();
+    const userId = document.getElementById('banUserId').value;
+    const reason = document.getElementById('banReason').value.trim();
 
-        const formData = new FormData(this);
-        const userId = formData.get('user_id');
-        const reason = formData.get('reason');
+    if (!reason) {
+        // Use SweetAlert2 for better dark theme support
+        Swal.fire({
+            title: 'Missing Reason',
+            text: 'Please provide a ban reason',
+            icon: 'warning',
+            confirmButtonColor: '#4e73df',
+        });
+        return;
+    }
 
-        // Make AJAX request
-        fetch(this.action, {
+    // Get CSRF token
+    const csrfToken = window.csrfToken || document.querySelector('input[name="_token"]')?.value;
+
+    if (!csrfToken) {
+        Swal.fire({
+            title: 'Security Error',
+            text: 'Security token missing. Please refresh the page.',
+            icon: 'error',
+            confirmButtonColor: '#e74a3b',
+        });
+        return;
+    }
+
+    // Show loading
+    showLoading();
+
+    try {
+        const response = await fetch(`/admin/users/${userId}/ban`, {
             method: 'POST',
             headers: {
-                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
+                'X-CSRF-TOKEN': csrfToken,
                 'Content-Type': 'application/json',
+                'Accept': 'application/json',
             },
             body: JSON.stringify({
-                user_id: userId,
                 reason: reason
             })
-        })
-        .then(response => response.json())
-        .then(data => {
-            hideLoading();
-            if (data.success) {
-                alert('User banned successfully!');
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            Swal.fire({
+                title: 'Success!',
+                text: data.message || 'User banned successfully!',
+                icon: 'success',
+                confirmButtonColor: '#1cc88a',
+            }).then(() => {
                 closeBanModal();
                 location.reload();
-            } else {
-                alert('Error: ' + (data.message || 'Unknown error'));
-            }
-        })
-        .catch(error => {
-            hideLoading();
-            console.error('Error:', error);
-            alert('An error occurred while banning the user.');
+            });
+        } else {
+            Swal.fire({
+                title: 'Error',
+                text: data.message || 'Failed to ban user',
+                icon: 'error',
+                confirmButtonColor: '#e74a3b',
+            });
+        }
+    } catch (error) {
+        console.error('Ban error:', error);
+        Swal.fire({
+            title: 'Network Error',
+            text: 'An error occurred while banning the user.',
+            icon: 'error',
+            confirmButtonColor: '#e74a3b',
         });
+    } finally {
+        hideLoading();
+    }
+});
+
+// Unban user function
+async function unbanUser(userId) {
+    // Get current theme for SweetAlert2
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+
+    Swal.fire({
+        title: 'Confirm Unban',
+        text: 'Are you sure you want to unban this user?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#1cc88a',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, unban!',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true,
+        customClass: {
+            popup: currentTheme === 'dark' ? 'bg-gray-800 text-white' : '',
+            title: currentTheme === 'dark' ? 'text-white' : '',
+            htmlContainer: currentTheme === 'dark' ? 'text-gray-300' : '',
+            confirmButton: 'px-5 py-2 font-semibold text-white rounded-lg',
+            cancelButton: currentTheme === 'dark'
+                ? 'px-5 py-2 font-semibold text-gray-300 rounded-lg border border-gray-600 hover:bg-gray-700'
+                : 'px-5 py-2 font-semibold text-gray-700 rounded-lg border border-gray-300'
+        }
+    }).then(async (result) => {
+        if (result.isConfirmed) {
+            // Get CSRF token
+            const csrfToken = window.csrfToken || document.querySelector('input[name="_token"]')?.value;
+
+            if (!csrfToken) {
+                Swal.fire({
+                    title: 'Security Error',
+                    text: 'Security token missing. Please refresh the page.',
+                    icon: 'error',
+                    confirmButtonColor: '#e74a3b',
+                });
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`/admin/users/${userId}/unban`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: data.message || 'User unbanned successfully!',
+                        icon: 'success',
+                        confirmButtonColor: '#1cc88a',
+                    }).then(() => {
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Error',
+                        text: data.message || 'Failed to unban user',
+                        icon: 'error',
+                        confirmButtonColor: '#e74a3b',
+                    });
+                }
+            } catch (error) {
+                console.error('Unban error:', error);
+                Swal.fire({
+                    title: 'Network Error',
+                    text: 'An error occurred while unbanning the user.',
+                    icon: 'error',
+                    confirmButtonColor: '#e74a3b',
+                });
+            } finally {
+                hideLoading();
+            }
+        }
     });
 }
 
-// Unban user
-function unbanUser(userId) {
-    if (confirm('Are you sure you want to unban this user?')) {
-        showLoading();
-        fetch(`/admin/users/${userId}/unban`, {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value,
-                'Content-Type': 'application/json',
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            hideLoading();
-            if (data.success) {
-                alert('User unbanned successfully!');
-                location.reload();
-            } else {
-                alert('Error: ' + (data.message || 'Unknown error'));
-            }
-        })
-        .catch(error => {
-            hideLoading();
-            console.error('Error:', error);
-            alert('An error occurred while unbanning the user.');
-        });
-    }
+// Confirm delete function with theme support
+function confirmDelete(event, userId) {
+    event.preventDefault(); // prevent form submit
+
+    // Get current theme for SweetAlert2 styling
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "This action cannot be undone!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e74a3b',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true,
+        customClass: {
+            popup: currentTheme === 'dark' ? 'rounded-xl shadow-lg p-6 bg-gray-800 text-white' : 'rounded-xl shadow-lg p-6',
+            title: currentTheme === 'dark' ? 'text-white' : '',
+            htmlContainer: currentTheme === 'dark' ? 'text-gray-300' : '',
+            confirmButton: 'px-5 py-2 font-semibold text-white rounded-lg',
+            cancelButton: currentTheme === 'dark'
+                ? 'px-5 py-2 font-semibold text-gray-300 rounded-lg border border-gray-600 hover:bg-gray-700'
+                : 'px-5 py-2 font-semibold text-gray-700 rounded-lg border border-gray-300'
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            showLoading();
+            document.getElementById(`delete-form-${userId}`).submit();
+        }
+    });
+
+    return false;
 }
+
+// Preserve search parameters in pagination links
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all pagination links
+    const paginationLinks = document.querySelectorAll('.pagination-btn:not(.disabled)');
+
+    paginationLinks.forEach(link => {
+        const originalHref = link.getAttribute('href');
+
+        if (originalHref && originalHref !== '#') {
+            try {
+                // Create a URL object
+                const url = new URL(originalHref, window.location.origin);
+                const currentUrl = new URL(window.location.href);
+
+                // Copy all query parameters except 'page' from current URL
+                currentUrl.searchParams.forEach((value, key) => {
+                    if (key !== 'page' && value) {
+                        url.searchParams.set(key, value);
+                    }
+                });
+
+                // Update the link
+                link.href = url.toString();
+            } catch (error) {
+                console.error('Error updating pagination link:', error);
+            }
+        }
+    });
+});
 
 // Close modal when clicking outside
 document.addEventListener('click', function(event) {
@@ -1166,30 +1782,6 @@ document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         closeBanModal();
     }
-});
-
-// Preserve search parameters in pagination links
-document.addEventListener('DOMContentLoaded', function() {
-    // Get all pagination links
-    const paginationLinks = document.querySelectorAll('.pagination-btn:not(.disabled)');
-
-    paginationLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href && href !== '#') {
-            // Check if link already has query parameters
-            if (href.indexOf('?') === -1) {
-                // Add current search parameters
-                const url = new URL(window.location.href);
-                const searchParams = new URLSearchParams(url.search);
-                searchParams.delete('page'); // Remove page from parameters
-
-                const queryString = searchParams.toString();
-                if (queryString) {
-                    link.href = href + '?' + queryString;
-                }
-            }
-        }
-    });
 });
 </script>
 @endsection

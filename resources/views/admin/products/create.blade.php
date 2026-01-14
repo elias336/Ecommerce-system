@@ -66,9 +66,7 @@
                 <select name="product_type" id="productType" class="form-control" required>
                     <option value="restock" @selected(old('product_type')=='restock')>Restockable Product</option>
                     <option value="one_time" @selected(old('product_type')=='one_time')>One Time Purchase</option>
-                    <option value="subscription" @selected(old('product_type')=='subscription')>Subscription Product</option>
-                    <option value="digital" @selected(old('product_type')=='digital')>Digital Product</option>
-                    <option value="service" @selected(old('product_type')=='service')>Service Product</option>
+
                 </select>
                 <div class="form-text" id="typeHelpText">Restockable products can be replenished.</div>
             </div>

@@ -30,7 +30,7 @@ class VerificationRequestController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('national_id', 'LIKE', "%{$search}%")
                     ->orWhereHas('user', function ($userQuery) use ($search) {
-                        $userQuery->where('name', 'LIKE', "%{$search}%")
+                        $userQuery->where('full_name', 'LIKE', "%{$search}%")
                             ->orWhere('email', 'LIKE', "%{$search}%");
                     });
             });
@@ -38,7 +38,15 @@ class VerificationRequestController extends Controller
 
         $verificationRequests = $query->paginate(15);
 
-        return view('admin.verification_requests.index', compact('verificationRequests'));
+        // Calculate statistics
+        $stats = [
+            'pending' => VerificationRequest::where('status', 'pending')->count(),
+            'approved' => VerificationRequest::where('status', 'approved')->count(),
+            'rejected' => VerificationRequest::where('status', 'rejected')->count(),
+            'total' => VerificationRequest::count(),
+        ];
+
+        return view('admin.verification_requests.index', compact('verificationRequests', 'stats'));
     }
 
     /**

@@ -13,7 +13,7 @@ use App\Http\Controllers\Admin\ProductTagController;
 use App\Http\Controllers\Admin\RestockHistoryController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\VerificationRequestController;
-use App\Http\Controllers\Admin\ProfileController; // Add this
+use App\Http\Controllers\Admin\ProfileController;
 
 Route::get('/', function () {
     return redirect()->route('admin.login');
@@ -30,7 +30,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // Resources
     Route::resource('products', ProductController::class);
+
+    // Users resource with additional ban/unban routes
     Route::resource('users', UserController::class);
+
+    // ADD THESE BAN/UNBAN ROUTES AFTER THE RESOURCE ROUTE
+    Route::post('users/{user}/ban', [UserController::class, 'ban'])->name('users.ban');
+    Route::post('users/{user}/unban', [UserController::class, 'unban'])->name('users.unban');
+
+    // Other resources
     Route::resource('categories', CategoryController::class);
     Route::resource('tags', TagController::class);
     Route::resource('shipments', ShipmentController::class);
@@ -55,7 +63,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('verification-requests/{verification_request}/approve', [VerificationRequestController::class, 'approve'])->name('verification-requests.approve');
     Route::post('verification-requests/{verification_request}/reject', [VerificationRequestController::class, 'reject'])->name('verification-requests.reject');
 
-    // Profile Routes - Add these
     // Profile Routes
     Route::middleware(['auth:admin'])->group(function () {
         Route::controller(ProfileController::class)->group(function () {

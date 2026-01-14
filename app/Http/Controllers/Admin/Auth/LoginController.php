@@ -3,15 +3,15 @@
 namespace App\Http\Controllers\Admin\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Admin;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
     /**
-     * Show the admin login form
+     * Show the login form
      */
     public function showLoginForm()
     {
@@ -19,55 +19,90 @@ class LoginController extends Controller
     }
 
     /**
-     * Handle admin login
+     * Handle login
      */
     public function login(Request $request)
     {
-        // 1. Validate input
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string|min:8',
-        ]);
+        $usePin = $request->has('use_pin') && $request->use_pin;
 
-        $email = $request->input('email');
-        $password = $request->input('password');
+        // Conditional validation
+        $rules = $usePin
+            ? ['pin' => 'required|digits:4']
+            : [
+                'email' => 'required|email',
+                'password' => 'required|string|min:8',
+            ];
 
-        // 2. Fetch the admin from the database
-        $admin = Admin::where('email', $email)->first();
+        $request->validate($rules);
 
-        if (!$admin) {
-            return back()->withErrors(['email' => 'Admin not found.'])->withInput();
+        if ($usePin) {
+            $admin = Admin::where('pin', $request->pin)->first();
+            if (!$admin) {
+                return back()->withErrors(['pin' => 'Invalid PIN'])->withInput();
+            }
+        } else {
+            $admin = Admin::where('email', $request->email)->first();
+            if (!$admin || !Hash::check($request->password, $admin->password)) {
+                return back()->withErrors(['email' => 'Invalid credentials'])->withInput();
+            }
         }
 
-        // 3. Check if password matches
-        if (!Hash::check($password, $admin->password)) {
-            return back()->withErrors(['password' => 'Invalid password.'])->withInput();
-        }
-
-        // 4. Check if admin is active
         if (!$admin->is_active) {
             return back()->withErrors(['email' => 'Your account is inactive.']);
         }
 
-        // 5. Login the admin using the admin guard
-        Auth::guard('admin')->login($admin);
+        Auth::guard('admin')->login($admin, $request->has('remember'));
 
-        // 6. Regenerate session to prevent session fixation
         $request->session()->regenerate();
 
-        return redirect()->route('admin.dashboard')->with('success', 'Login successful');
+        // Prepare premium welcome message
+        $greeting = $this->getTimeBasedGreeting();
+        $welcomeMessage = "🌟 Welcome back, {$admin->name}!";
+        $successMessage = "{$greeting} Access granted to the administration panel.";
+
+        // Store admin name for use in dashboard
+        $request->session()->flash('admin_name', $admin->name);
+        $request->session()->flash('admin_initial', strtoupper(substr($admin->name, 0, 1)));
+
+        return redirect()->route('admin.dashboard')
+            ->with('success', $successMessage)
+            ->with('welcome', $welcomeMessage)
+            ->with('login_time', now()->format('g:i A'))
+            ->with('login_date', now()->format('F j, Y'));
     }
 
     /**
-     * Logout admin
+     * Get time-based greeting
+     */
+    private function getTimeBasedGreeting(): string
+    {
+        $hour = now()->hour;
+
+        if ($hour < 12) {
+            return '🌅 Good morning!';
+        } elseif ($hour < 17) {
+            return '☀️ Good afternoon!';
+        } elseif ($hour < 20) {
+            return '🌇 Good evening!';
+        } else {
+            return '🌙 Good night!';
+        }
+    }
+
+    /**
+     * Logout
      */
     public function logout(Request $request)
     {
-        Auth::guard('admin')->logout();
+        // Store admin name for logout message
+        $adminName = Auth::guard('admin')->user()->name ?? 'Admin';
 
+        Auth::guard('admin')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect()->route('admin.login')
+            ->with('info', "👋 Farewell, {$adminName}! You've been securely logged out.")
+            ->with('logout_time', now()->format('g:i A'));
     }
 }

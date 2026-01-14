@@ -2,18 +2,236 @@
 
 @section('content')
 <style>
+    /* ==================== */
+    /* DARK THEME OVERRIDES */
+    /* ==================== */
+    [data-theme="dark"] .page-header {
+        border-bottom: 2px solid #444;
+    }
+
+    [data-theme="dark"] .page-title {
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .products-table {
+        background: #1a1d23;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .table {
+        color: #f0f0f0;
+        background: #1a1d23;
+    }
+
+    [data-theme="dark"] .table thead th {
+        color: #b0b0b0;
+        border-bottom: 1px solid #444;
+        background: #2a2d33;
+    }
+
+    [data-theme="dark"] .table tbody td {
+        color: #f0f0f0;
+        border-bottom: 1px solid #333;
+        background: #1a1d23;
+    }
+
+    [data-theme="dark"] .table tbody tr:hover td {
+        background: #2a2d33;
+    }
+
+    [data-theme="dark"] .product-img {
+        border: 1px solid #555;
+    }
+
+    [data-theme="dark"] .badge-stock {
+        background: rgba(28, 200, 138, 0.2);
+        color: #1cc88a;
+    }
+
+    [data-theme="dark"] .badge-out {
+        background: rgba(231, 74, 59, 0.2);
+        color: #f47a6a;
+    }
+
+    [data-theme="dark"] .badge-type {
+        background: rgba(78, 115, 223, 0.2);
+        color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .action-btn {
+        border: 1px solid #555;
+        color: #b0b0b0;
+        background: #2a2d33;
+    }
+
+    [data-theme="dark"] .action-btn:hover {
+        background-color: #3a3d43;
+        border-color: #666;
+        color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .action-dot {
+        background-color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .action-btn:hover .action-dot {
+        background-color: #8ba1f5;
+    }
+
+    [data-theme="dark"] .custom-dropdown-menu {
+        background-color: #2a2d33;
+        border: 1px solid #555;
+        color: #f0f0f0;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] .custom-dropdown-item {
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item:hover {
+        background-color: #3a3d43;
+        color: #ffffff;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item.text-danger {
+        color: #ff6b6b !important;
+    }
+
+    [data-theme="dark"] .custom-dropdown-item.text-danger:hover {
+        background-color: rgba(255, 107, 107, 0.1);
+    }
+
+    [data-theme="dark"] .page-info {
+        color: #b0b0b0;
+    }
+
+    [data-theme="dark"] .page-btn {
+        color: #8ba1f5;
+        background-color: #2a2d33;
+        border: 1px solid #555;
+    }
+
+    [data-theme="dark"] .page-btn:hover {
+        background-color: #3a3d43;
+        border-color: #8ba1f5;
+        color: #a8b9ff;
+    }
+
+    [data-theme="dark"] .page-btn.disabled {
+        color: #666;
+        border-color: #444;
+        background-color: #2a2d33;
+    }
+
+    [data-theme="dark"] .search-input {
+        border: 2px solid #555;
+        background: #2a2d33;
+        color: #f0f0f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="dark"] .search-input:focus {
+        border-color: #8ba1f5;
+        box-shadow: 0 2px 15px rgba(139, 161, 245, 0.2);
+    }
+
+    [data-theme="dark"] .search-input::placeholder {
+        color: #888;
+    }
+
+    [data-theme="dark"] .search-btn {
+        background: #4e73df;
+    }
+
+    [data-theme="dark"] .search-btn:hover {
+        background: #2e59d9;
+    }
+
+    [data-theme="dark"] .clear-search-btn {
+        color: #888;
+    }
+
+    [data-theme="dark"] .clear-search-btn:hover {
+        color: #ff6b6b;
+    }
+
+    [data-theme="dark"] .search-results-info {
+        background: #2a2d33;
+        border-left: 4px solid #8ba1f5;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .results-count {
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .clear-all-btn {
+        border: 1px solid #ff6b6b;
+        color: #ff6b6b;
+    }
+
+    [data-theme="dark"] .clear-all-btn:hover {
+        background: #ff6b6b;
+        color: white;
+    }
+
+    [data-theme="dark"] .text-muted {
+        color: #b0b0b0 !important;
+    }
+
+    [data-theme="dark"] .modal-content {
+        background: #2a2d33;
+        color: #f0f0f0;
+    }
+
+    [data-theme="dark"] .modal-header {
+        background: #dc3545;
+        border-bottom: 1px solid #dc3545;
+    }
+
+    [data-theme="dark"] .modal-footer {
+        border-top: 1px solid #444;
+    }
+
+    [data-theme="dark"] .btn-secondary {
+        background: #666;
+        border: 1px solid #666;
+        color: #fff;
+    }
+
+    [data-theme="dark"] .btn-secondary:hover {
+        background: #777;
+        border: 1px solid #777;
+    }
+
+    [data-theme="dark"] .btn-danger {
+        background: #dc3545;
+        border: 1px solid #dc3545;
+    }
+
+    [data-theme="dark"] .btn-danger:hover {
+        background: #c82333;
+        border: 1px solid #c82333;
+    }
+
+    /* ==================== */
+    /* ORIGINAL CODE BELOW */
+    /* DO NOT TOUCH BELOW */
+    /* ==================== */
+
     /* PAGE HEADER */
     .page-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 30px;
-        padding-bottom: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 12px;
         border-bottom: 2px solid #eee;
     }
 
     .page-title {
-        font-size: 24px;
+        font-size: 20px;
         font-weight: 600;
         color: #333;
         margin: 0;
@@ -22,7 +240,7 @@
     .btn-create {
         background-color: #4e73df;
         color: white;
-        padding: 10px 18px;
+        padding: 8px 15px;
         border-radius: 6px;
         font-weight: 600;
         border: none;
@@ -30,6 +248,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        font-size: 13px;
     }
 
     .btn-create:hover {
@@ -85,27 +304,27 @@
     .badge-stock {
         background: #e8f7ee;
         color: #1cc88a;
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: 12px;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
     }
 
     .badge-out {
         background: #fdecea;
         color: #e74a3b;
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: 12px;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
     }
 
     .badge-type {
         background: #eef2ff;
         color: #4e73df;
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: 12px;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
         text-transform: capitalize;
     }
@@ -115,7 +334,7 @@
         background: transparent;
         border: 1px solid #dee2e6;
         border-radius: 4px;
-        font-size: 20px;
+        font-size: 18px;
         color: #6c757d;
         cursor: pointer;
         display: flex;
@@ -123,8 +342,8 @@
         gap: 3px;
         padding: 5px 10px;
         transition: all 0.2s;
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         justify-content: center;
     }
 
@@ -157,10 +376,10 @@
         top: 100%;
         z-index: 1000;
         display: none;
-        min-width: 140px;
-        padding: 8px 0;
+        min-width: 130px;
+        padding: 6px 0;
         margin: 2px 0 0;
-        font-size: 14px;
+        font-size: 13px;
         color: #212529;
         text-align: left;
         list-style: none;
@@ -178,7 +397,7 @@
     .custom-dropdown-item {
         display: block;
         width: 100%;
-        padding: 8px 16px;
+        padding: 6px 14px;
         clear: both;
         font-weight: 400;
         color: #212529;
@@ -206,9 +425,10 @@
     }
 
     .custom-dropdown-item i {
-        width: 16px;
-        margin-right: 8px;
+        width: 14px;
+        margin-right: 6px;
         text-align: center;
+        font-size: 12px;
     }
 
     /* PAGINATION - Added New Style */
@@ -216,14 +436,14 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-top: 30px;
-        gap: 10px;
+        margin-top: 25px;
+        gap: 8px;
     }
 
     .page-info {
-        font-size: 14px;
+        font-size: 13px;
         color: #6c757d;
-        margin: 0 15px;
+        margin: 0 12px;
         text-align: center;
     }
 
@@ -231,8 +451,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 8px 16px;
-        font-size: 14px;
+        padding: 6px 14px;
+        font-size: 13px;
         font-weight: 500;
         color: #4e73df;
         background-color: white;
@@ -240,7 +460,7 @@
         border-radius: 6px;
         text-decoration: none;
         transition: all 0.2s;
-        min-width: 100px;
+        min-width: 90px;
     }
 
     .page-btn:hover {
@@ -259,7 +479,8 @@
     }
 
     .page-btn i {
-        margin: 0 5px;
+        margin: 0 4px;
+        font-size: 12px;
     }
 
     /* SEARCH BAR AND ADD BUTTON ON SAME LEVEL - REVERSED ORDER */
@@ -267,7 +488,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
     }
 
     .search-box {
@@ -277,10 +498,10 @@
 
     .search-input {
         width: 100%;
-        padding: 12px 45px 12px 20px;
+        padding: 10px 40px 10px 18px;
         border: 2px solid #e0e0e0;
         border-radius: 10px;
-        font-size: 15px;
+        font-size: 14px;
         background: white;
         transition: all 0.3s ease;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -294,6 +515,7 @@
 
     .search-input::placeholder {
         color: #9e9e9e;
+        font-size: 14px;
     }
 
     .search-btn {
@@ -301,7 +523,7 @@
         right: 0;
         top: 0;
         height: 100%;
-        width: 50px;
+        width: 45px;
         background: #4e73df;
         border: none;
         border-radius: 0 10px 10px 0;
@@ -311,6 +533,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 14px;
     }
 
     .search-btn:hover {
@@ -319,15 +542,15 @@
 
     .clear-search-btn {
         position: absolute;
-        right: 50px;
+        right: 45px;
         top: 50%;
         transform: translateY(-50%);
         background: none;
         border: none;
         color: #9e9e9e;
         cursor: pointer;
-        font-size: 18px;
-        padding: 5px;
+        font-size: 16px;
+        padding: 4px;
         opacity: 0;
         transition: all 0.2s ease;
     }
@@ -343,26 +566,28 @@
     .search-results-info {
         background: #f8f9fa;
         border-radius: 8px;
-        padding: 10px 15px;
-        margin-bottom: 20px;
+        padding: 8px 14px;
+        margin-bottom: 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-left: 4px solid #4e73df;
+        font-size: 13px;
     }
 
     .results-count {
         font-weight: 500;
         color: #333;
+        font-size: 13px;
     }
 
     .clear-all-btn {
         background: none;
         border: 1px solid #dc3545;
         color: #dc3545;
-        padding: 5px 12px;
+        padding: 4px 10px;
         border-radius: 4px;
-        font-size: 13px;
+        font-size: 12px;
         cursor: pointer;
         transition: all 0.2s ease;
     }
@@ -372,11 +597,31 @@
         color: white;
     }
 
+    /* TABLE TEXT SIZES */
+    .table thead th {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6c757d;
+    }
+
+    .table tbody td {
+        font-size: 13px;
+        color: #333;
+    }
+
+    .table tbody .text-muted {
+        font-size: 13px;
+    }
+
+    .table tbody .text-muted a {
+        font-size: 13px;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
         .top-controls {
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
             align-items: stretch;
         }
 
@@ -386,12 +631,28 @@
 
         .custom-pagination {
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .page-info {
-            margin: 10px 0;
+            margin: 8px 0;
         }
+
+        .page-title {
+            font-size: 18px;
+        }
+
+        .btn-create {
+            font-size: 12px;
+            padding: 7px 12px;
+        }
+    }
+
+    /* ==================== */
+    /* DARK THEME MODAL FIXES */
+    /* ==================== */
+    [data-theme="dark"] .modal-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
     }
 </style>
 
@@ -491,34 +752,60 @@
                             <span class="badge-type">{{ $product->product_type }}</span>
                         </td>
 
-                        {{-- 3 DOT ACTION MENU --}}
-                        <td>
-                            <div class="custom-dropdown">
-                                <button class="action-btn" onclick="toggleDropdown(this)">
-                                    <span class="action-dot"></span>
-                                    <span class="action-dot"></span>
-                                    <span class="action-dot"></span>
-                                </button>
+                       {{-- 3 DOT ACTION MENU --}}
+<td>
+    <div class="custom-dropdown">
+        <button class="action-btn" onclick="toggleDropdown(this)">
+            <span class="action-dot"></span>
+            <span class="action-dot"></span>
+            <span class="action-dot"></span>
+        </button>
 
-                                <div class="custom-dropdown-menu">
-                                    <a class="custom-dropdown-item"
-                                       href="{{ route('admin.products.edit', $product->product_id) }}">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
+        <div class="custom-dropdown-menu">
+            <a class="custom-dropdown-item"
+               href="{{ route('admin.products.edit', $product->product_id) }}">
+                <i class="fas fa-edit"></i> Edit
+            </a>
 
-                                    <form action="{{ route('admin.products.destroy', $product->product_id) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Delete this product?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="custom-dropdown-item text-danger">
-                                            <i class="fas fa-trash"></i> Delete
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
+            {{-- Delete Button triggers Bootstrap Modal --}}
+            <button type="button"
+                    class="custom-dropdown-item text-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteModal-{{ $product->product_id }}">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </div>
+    </div>
+
+    {{-- Bootstrap Delete Confirmation Modal --}}
+    <div class="modal fade" id="deleteModal-{{ $product->product_id }}" tabindex="-1" aria-labelledby="deleteModalLabel-{{ $product->product_id }}" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title" id="deleteModalLabel-{{ $product->product_id }}">
+                <i class="fas fa-exclamation-triangle me-2"></i> Confirm Delete
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to delete
+            <strong>{{ $product->name }}</strong>? This action cannot be undone.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <form action="{{ route('admin.products.destroy', $product->product_id) }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash-alt me-1"></i> Delete
+                </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</td>
+
                 @empty
                     <tr>
                         <td colspan="7" class="text-center text-muted py-4">
@@ -648,6 +935,60 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// ========================
+// DARK THEME ENHANCEMENTS
+// ========================
+
+// Theme detection and enhancement
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to check current theme
+    function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') || 'light';
+    }
+
+    // Apply initial dark theme adjustments
+    if (getCurrentTheme() === 'dark') {
+        applyDarkThemeAdjustments();
+    }
+
+    // Listen for theme changes
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'data-theme') {
+                if (getCurrentTheme() === 'dark') {
+                    applyDarkThemeAdjustments();
+                } else {
+                    removeDarkThemeAdjustments();
+                }
+            }
+        });
+    });
+
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+    });
+});
+
+// Apply dark theme specific adjustments
+function applyDarkThemeAdjustments() {
+    // Adjust modal backgrounds for better visibility
+    const modals = document.querySelectorAll('.modal-content');
+    modals.forEach(modal => {
+        if (!modal.classList.contains('dark-adjusted')) {
+            modal.classList.add('dark-adjusted');
+        }
+    });
+
+    // Add data-theme attribute to body for cascade
+    document.body.setAttribute('data-theme', 'dark');
+}
+
+// Remove dark theme adjustments
+function removeDarkThemeAdjustments() {
+    document.body.removeAttribute('data-theme');
+}
 </script>
 
 @endsection

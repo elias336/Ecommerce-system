@@ -197,18 +197,84 @@ class UserController extends Controller
             ->with('success', 'User deleted successfully!');
     }
 
-    // Ban user
+    // Ban user - UPDATED FOR AJAX
     public function ban(Request $request, User $user)
     {
-        $user->update(['status' => 'banned']);
-        return back()->with('success', 'User banned successfully!');
+        try {
+            // Check if it's an AJAX request
+            if ($request->expectsJson() || $request->is('api/*') || $request->ajax()) {
+                $request->validate([
+                    'reason' => 'required|string|max:500',
+                ]);
+
+                $user->update([
+                    'status' => 'banned',
+                    'ban_reason' => $request->reason,
+                ]);
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'User banned successfully!',
+                    'user_id' => $user->id,
+                    'new_status' => 'banned'
+                ]);
+            } else {
+                // For regular form submission
+                $user->update([
+                    'status' => 'banned',
+                    'ban_reason' => $request->reason ?? 'No reason provided',
+                ]);
+
+                return back()->with('success', 'User banned successfully!');
+            }
+        } catch (\Exception $e) {
+            if ($request->expectsJson() || $request->is('api/*') || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to ban user: ' . $e->getMessage(),
+                ], 500);
+            } else {
+                return back()->with('error', 'Failed to ban user: ' . $e->getMessage());
+            }
+        }
     }
 
-    // Unban user
-    public function unban(User $user)
+    // Unban user - UPDATED FOR AJAX
+    public function unban(Request $request, User $user)
     {
-        $user->update(['status' => 'active']);
-        return back()->with('success', 'User unbanned successfully!');
+        try {
+            // Check if it's an AJAX request
+            if ($request->expectsJson() || $request->is('api/*') || $request->ajax()) {
+                $user->update([
+                    'status' => 'active',
+                    'ban_reason' => null,
+                ]);
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'User unbanned successfully!',
+                    'user_id' => $user->id,
+                    'new_status' => 'active'
+                ]);
+            } else {
+                // For regular form submission
+                $user->update([
+                    'status' => 'active',
+                    'ban_reason' => null,
+                ]);
+
+                return back()->with('success', 'User unbanned successfully!');
+            }
+        } catch (\Exception $e) {
+            if ($request->expectsJson() || $request->is('api/*') || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to unban user: ' . $e->getMessage(),
+                ], 500);
+            } else {
+                return back()->with('error', 'Failed to unban user: ' . $e->getMessage());
+            }
+        }
     }
 
     // Verify user

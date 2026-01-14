@@ -100,9 +100,29 @@
             /* Typography */
             --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-secondary: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Light Theme Variables */
+            --body-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --text-color: #2d3748;
+            --card-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --table-header-bg: #f8f9fa;
+            --table-row-even: #ffffff;
+            --table-row-odd: #f9f9f9;
+            --border-color: #e5e7eb;
         }
 
         :root[data-theme="dark"] {
+            /* Dark Theme Variables */
+            --body-bg: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            --text-color: #e2e8f0;
+            --card-bg: rgba(30, 30, 46, 0.95);
+            --header-bg: rgba(26, 26, 46, 0.95);
+            --table-header-bg: #4a5568;
+            --table-row-even: #2d3748;
+            --table-row-odd: #2a4365;
+            --border-color: #4a5568;
+
             --glass-bg-light: rgba(30, 30, 46, 0.25);
             --glass-border-light: rgba(255, 255, 255, 0.08);
             --glass-shadow-light: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -136,16 +156,12 @@
             font-family: var(--font-primary);
             font-weight: 400;
             line-height: 1.6;
-            color: #2d3748;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-color);
+            background: var(--body-bg);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-        }
-
-        body[data-theme="dark"] {
-            color: #e2e8f0;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         body::before {
@@ -406,20 +422,19 @@
             font-weight: 500;
         }
 
-        /* Arrow indicator */
-       /* Arrow indicator - ADDED MDI CHEVRON-RIGHT ARROW */
-.nav-link::after {
-    content: '\F0142'; /* Material Design Icon code for chevron-right */
-    font-family: 'Material Design Icons';
-    position: absolute;
-    right: 1rem;
-    color: var(--sidebar-text-light);
-    font-size: 0.875rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    opacity: 0;
-    transform: translateX(-5px);
-}
+        /* Arrow indicator - ADDED MDI CHEVRON-RIGHT ARROW */
+        .nav-link::after {
+            content: '\F0142'; /* Material Design Icon code for chevron-right */
+            font-family: 'Material Design Icons';
+            position: absolute;
+            right: 1rem;
+            color: var(--sidebar-text-light);
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            opacity: 0;
+            transform: translateX(-5px);
+        }
 
         .nav-link:hover::after,
         .nav-link.active::after {
@@ -824,18 +839,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(255, 255, 255, 0.95);
+            background: var(--header-bg);
             backdrop-filter: blur(20px);
             position: sticky;
             top: 0;
             z-index: 1000;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        body[data-theme="dark"] .header {
-            background: rgba(26, 26, 46, 0.95);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         .header-left {
@@ -1187,16 +1198,39 @@
             box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
         }
 
-        /* Settings Grid */
+        /* Settings Grid - Updated for Bootstrap Cards */
         .settings-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Bootstrap Card Styles */
+        .settings-grid .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            overflow: hidden;
+            cursor: pointer;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-grid .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .settings-grid .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            color: white;
         }
 
         /* Setting Card */
         .setting-card {
-            background: white;
+            background: var(--card-bg);
             border-radius: var(--radius-2xl);
             padding: 2.5rem;
             transition: all var(--transition-base);
@@ -1207,10 +1241,7 @@
             display: flex;
             flex-direction: column;
             box-shadow: var(--shadow-xl);
-        }
-
-        body[data-theme="dark"] .setting-card {
-            background: rgba(30, 30, 46, 0.95);
+            border: 1px solid var(--border-color);
         }
 
         .setting-card::before {
@@ -1304,12 +1335,8 @@
             align-items: center;
             justify-content: space-between;
             padding-top: 1.5rem;
-            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-top: 1px solid var(--border-color);
             margin-top: auto;
-        }
-
-        body[data-theme="dark"] .card-footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .card-stats {
@@ -1338,6 +1365,33 @@
             box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
             color: white;
         }
+
+        /* ==========================================================================
+           CARD ANIMATIONS
+           ========================================================================== */
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .settings-grid .card {
+            animation: cardEntrance 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        /* Stagger the card animations */
+        .settings-grid .card:nth-child(1) { animation-delay: 0.1s; }
+        .settings-grid .card:nth-child(2) { animation-delay: 0.2s; }
+        .settings-grid .card:nth-child(3) { animation-delay: 0.3s; }
+        .settings-grid .card:nth-child(4) { animation-delay: 0.4s; }
+        .settings-grid .card:nth-child(5) { animation-delay: 0.5s; }
+        .settings-grid .card:nth-child(6) { animation-delay: 0.6s; }
 
         /* ==========================================================================
            MOBILE OVERLAY
@@ -1455,6 +1509,12 @@
             }
         }
 
+        @media (max-width: 992px) {
+            .settings-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
         @media (max-width: 768px) {
             .content-wrapper {
                 padding: 1.5rem;
@@ -1476,6 +1536,7 @@
 
             .settings-grid {
                 grid-template-columns: 1fr;
+                gap: 1rem;
             }
 
             .flash-container {
@@ -1510,6 +1571,10 @@
             .mobile-menu-btn {
                 width: 44px;
                 height: 44px;
+            }
+
+            .settings-grid .card {
+                min-height: 180px;
             }
         }
 
@@ -1854,79 +1919,93 @@
                 </div>
 
                 <div class="settings-grid">
-                    <!-- Users -->
-                    <div class="setting-card users" onclick="window.location.href='{{ route('admin.users.index') }}'">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <i class="mdi mdi-account-group"></i>
+                    <!-- Users Card -->
+                    <div class="card border-0 shadow-lg hover-lift mb-4"
+                         onclick="window.location.href='{{ route('admin.users.index') }}'"
+                         style="cursor: pointer; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3 me-3">
+                                    <i class="mdi mdi-account-group text-white fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title text-white mb-0">Users</h5>
+                                    <small class="text-white-50">Manage all users</small>
+                                </div>
                             </div>
-                            <h3 class="card-title">Users Management</h3>
-                        </div>
-                        <p class="card-description">
-                            You can see,add,edit,delete,and search by name users here,
-                        </p>
-                        <div class="card-footer">
-                            <div class="card-stats">{{ $usersCount ?? 0 }} Users</div>
-                            <a href="{{ route('admin.users.index') }}" class="card-action">
-                                Manage
-                            </a>
+                            <p class="text-white mb-3 opacity-75" style="font-size: 0.9rem;">
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-white text-dark px-3 py-2 fw-bold" style="border-radius: 20px;">
+                                    {{ $usersCount ?? 0 }} Active
+                                </span>
+                                <span class="text-white">
+                                    <i class="mdi mdi-arrow-right fs-4"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Categories -->
-                    <div class="setting-card categories" onclick="window.location.href='{{ route('admin.categories.index') }}'">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <i class="mdi mdi-folder-multiple"></i>
+                    <!-- Categories Card -->
+                    <div class="card border-0 shadow-lg hover-lift mb-4"
+                         onclick="window.location.href='{{ route('admin.categories.index') }}'"
+                         style="cursor: pointer; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3 me-3">
+                                    <i class="mdi mdi-folder-multiple text-white fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title text-white mb-0">Categories</h5>
+                                    <small class="text-white-50">Organize products</small>
+                                </div>
                             </div>
-                            <h3 class="card-title">Categories</h3>
-                        </div>
-                        <p class="card-description">
-                            You can see,add,edit,delete,and search by name categories here
-                        </p>
-                        <div class="card-footer">
-                            <div class="card-stats">{{ \App\Models\Category::where('name','like','%'.request('search').'%')->count() }}
-Categories</div>
-                            <a href="{{ route('admin.categories.index') }}" class="card-action">
-                                Manage
-                            </a>
+                            <p class="text-white mb-3 opacity-75" style="font-size: 0.9rem;">
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-white text-dark px-3 py-2 fw-bold" style="border-radius: 20px;">
+                                    {{ \App\Models\Category::count() }} Total
+                                </span>
+                                <span class="text-white">
+                                    <i class="mdi mdi-arrow-right fs-4"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Tags -->
-                    <div class="setting-card tags" onclick="window.location.href='{{ route('admin.tags.index') }}'">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <i class="mdi mdi-tag-multiple"></i>
+                    <!-- Tags Card -->
+                    <div class="card border-0 shadow-lg hover-lift mb-4"
+                         onclick="window.location.href='{{ route('admin.tags.index') }}'"
+                         style="cursor: pointer; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-white bg-opacity-20 rounded-circle p-3 me-3">
+                                    <i class="mdi mdi-tag-multiple text-white fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title text-white mb-0">Tags</h5>
+                                    <small class="text-white-50">Label & organize</small>
+                                </div>
                             </div>
-                            <h3 class="card-title">Tags</h3>
-                        </div>
-                        <p class="card-description">
-                            Advanced tag management system with auto-suggestions, tag cloud visualization, and filtering capabilities.
-                        </p>
-                        <div class="card-footer">
-                            <div class="card-stats">{{ $tagsCount ?? 0 }} Items</div>
-                            <a href="{{ route('admin.tags.index') }}" class="card-action">
-                                Manage
-                            </a>
+                            <p class="text-white mb-3 opacity-75" style="font-size: 0.9rem;">
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-white text-dark px-3 py-2 fw-bold" style="border-radius: 20px;">
+                                    {{ $tagsCount ?? 0 }} Tags
+                                </span>
+                                <span class="text-white">
+                                    <i class="mdi mdi-arrow-right fs-4"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Product Tags -->
-                    <div class="setting-card product-tags" onclick="window.location.href='{{ route('admin.product-tags.index') }}'">
-                        <div class="card-header">
-                            <div class="card-icon">
-                                <i class="mdi mdi-tag-outline"></i>
-                            </div>
-                            <h3 class="card-title">Product Tags</h3>
-                        </div>
-                        <p class="card-description">
-                            Specialized product tagging system with smart categorization, search optimization, and analytics.
-                        </p>
-                        <div class="card-footer">
 
-                        </div>
-                    </div>
+
+
+
+
+
                 </div>
             </div>
 
@@ -1942,39 +2021,38 @@ Categories</div>
 
     <script>
         // ==========================================================================
-        // THEME MANAGEMENT
+        // THEME MANAGEMENT (FIXED - WORKS ACROSS ALL PAGES)
         // ==========================================================================
         const darkModeBtn = document.getElementById('darkModeBtn');
         const html = document.documentElement;
 
-        // Initialize theme
-        const savedTheme = localStorage.getItem('theme') ||
-                         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        html.setAttribute('data-theme', savedTheme);
-        updateThemeIcon();
+        // Initialize theme from localStorage or system preference
+        function initTheme() {
+            // Check if theme is saved in localStorage
+            const savedTheme = localStorage.getItem('theme');
 
-        // Theme toggle handler
-        darkModeBtn.addEventListener('click', () => {
-            const theme = html.getAttribute('data-theme');
-            const newTheme = theme === 'light' ? 'dark' : 'light';
+            // If no saved theme, check system preference
+            let theme;
+            if (savedTheme) {
+                theme = savedTheme;
+            } else {
+                // Check system preference
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                theme = prefersDark ? 'dark' : 'light';
+            }
 
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            // Apply the theme
+            html.setAttribute('data-theme', theme);
             updateThemeIcon();
+        }
 
-            // Animation
-            darkModeBtn.style.transform = 'rotate(180deg) scale(0.8)';
-            setTimeout(() => {
-                darkModeBtn.style.transform = 'rotate(0) scale(1.2)';
-                setTimeout(() => {
-                    darkModeBtn.style.transform = '';
-                }, 200);
-            }, 200);
-        });
-
+        // Update theme icon based on current theme
         function updateThemeIcon() {
+            if (!darkModeBtn) return;
+
             const theme = html.getAttribute('data-theme');
             const icon = darkModeBtn.querySelector('i');
+
             if (theme === 'dark') {
                 icon.className = 'mdi mdi-weather-sunny';
                 darkModeBtn.title = 'Switch to Light Mode';
@@ -1983,6 +2061,46 @@ Categories</div>
                 darkModeBtn.title = 'Switch to Dark Mode';
             }
         }
+
+        // Theme toggle handler
+        if (darkModeBtn) {
+            darkModeBtn.addEventListener('click', () => {
+                const theme = html.getAttribute('data-theme');
+                const newTheme = theme === 'light' ? 'dark' : 'light';
+
+                // Update HTML attribute
+                html.setAttribute('data-theme', newTheme);
+
+                // Save to localStorage for persistence
+                localStorage.setItem('theme', newTheme);
+
+                // Update icon
+                updateThemeIcon();
+
+                // Animation
+                darkModeBtn.style.transform = 'rotate(180deg) scale(0.8)';
+                setTimeout(() => {
+                    darkModeBtn.style.transform = 'rotate(0) scale(1.2)';
+                    setTimeout(() => {
+                        darkModeBtn.style.transform = '';
+                    }, 200);
+                }, 200);
+            });
+        }
+
+        // Initialize theme when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+
+            // Listen for theme changes from system (only if user hasn't set preference)
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                if (!localStorage.getItem('theme')) { // Only if user hasn't set preference
+                    const newTheme = e.matches ? 'dark' : 'light';
+                    html.setAttribute('data-theme', newTheme);
+                    updateThemeIcon();
+                }
+            });
+        });
 
         // ==========================================================================
         // SIDEBAR TOGGLE FUNCTIONALITY
@@ -2100,7 +2218,7 @@ Categories</div>
             }
 
             // Add ripple effects to interactive elements
-            document.querySelectorAll('.table-card, .settings-card, .setting-card, .logout-btn, .back-btn, .theme-toggle, .mobile-menu-btn').forEach(element => {
+            document.querySelectorAll('.table-card, .settings-card, .setting-card, .logout-btn, .back-btn, .theme-toggle, .mobile-menu-btn, .settings-grid .card').forEach(element => {
                 element.addEventListener('click', function(e) {
                     const ripple = document.createElement('span');
                     const rect = this.getBoundingClientRect();
@@ -2178,69 +2296,85 @@ Categories</div>
         // ==========================================================================
         // KEYBOARD SHORTCUTS
         // ==========================================================================
-       // KEYBOARD SHORTCUTS
-document.addEventListener('keydown', function(e) {
-    // Check if user is typing in a form field
-    const activeElement = document.activeElement;
-    const isTyping = activeElement.tagName === 'INPUT' ||
-                     activeElement.tagName === 'TEXTAREA' ||
-                     activeElement.tagName === 'SELECT' ||
-                     activeElement.isContentEditable;
+        // KEYBOARD SHORTCUTS
+        document.addEventListener('keydown', function(e) {
+            // Check if user is typing in a form field
+            const activeElement = document.activeElement;
+            const isTyping = activeElement.tagName === 'INPUT' ||
+                            activeElement.tagName === 'TEXTAREA' ||
+                            activeElement.tagName === 'SELECT' ||
+                            activeElement.isContentEditable;
 
-    // Don't trigger shortcuts when typing in form fields
-    if (isTyping) {
-        return;
-    }
+            // Don't trigger shortcuts when typing in form fields
+            if (isTyping) {
+                return;
+            }
 
-    // Ctrl/Cmd + D to toggle dark mode
-    if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
-        e.preventDefault();
-        darkModeBtn.click();
-    }
+            // Ctrl/Cmd + D to toggle dark mode
+            if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                e.preventDefault();
+                if (darkModeBtn) darkModeBtn.click();
+            }
 
-    // Escape to close sidebar
-    if (e.key === 'Escape' && window.innerWidth <= 1200) {
-        sidebar.classList.remove('active');
-        sidebarOverlay.style.display = 'none';
-        document.body.style.overflow = '';
-    }
+            // Escape to close sidebar
+            if (e.key === 'Escape' && window.innerWidth <= 1200) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }
 
-    // S key to go to settings (only when not typing)
-    if (e.key === 's' && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        showSeatingDashboard();
-    }
+            // S key to go to settings (only when not typing)
+            if (e.key === 's' && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                showSeatingDashboard();
+            }
 
-    // D key to go to dashboard (only when not typing)
-    if (e.key === 'd' && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        showDashboard();
-    }
-     // U key for Users (disabled when typing)
-    if (e.key === 'u' && !e.ctrlKey && !e.metaKey) {
-        if (!isTyping) {
-            e.preventDefault();
-            window.location.href = '{{ route("admin.users.index") }}';
+            // D key to go to dashboard (only when not typing)
+            if (e.key === 'd' && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                showDashboard();
+            }
+            // U key for Users (disabled when typing)
+            if (e.key === 'u' && !e.ctrlKey && !e.metaKey) {
+                if (!isTyping) {
+                    e.preventDefault();
+                    window.location.href = '{{ route("admin.users.index") }}';
+                }
+            }
+
+            // P key for Products (disabled when typing)
+            if (e.key === 'p' && !e.ctrlKey && !e.metaKey) {
+                if (!isTyping) {
+                    e.preventDefault();
+                    window.location.href = '{{ route("admin.products.index") }}';
+                }
+            }
+
+            // V key for Verification (disabled when typing)
+            if (e.key === 'v' && !e.ctrlKey && !e.metaKey) {
+                if (!isTyping) {
+                    e.preventDefault();
+                    window.location.href = '{{ route("admin.verification-requests.index") }}';
+                }
+            }
+
+        });
+
+        // ==========================================================================
+        // DEBUG THEME FUNCTION (Can be removed in production)
+        // ==========================================================================
+        function debugTheme() {
+            console.log('=== THEME DEBUG ===');
+            console.log('HTML data-theme:', html.getAttribute('data-theme'));
+            console.log('LocalStorage theme:', localStorage.getItem('theme'));
+            console.log('System prefers dark:', window.matchMedia('(prefers-color-scheme: dark)').matches);
+            console.log('Theme button exists:', !!darkModeBtn);
+            console.log('Current theme icon:', darkModeBtn ? darkModeBtn.querySelector('i').className : 'N/A');
+            console.log('===================');
         }
-    }
 
-    // P key for Products (disabled when typing)
-    if (e.key === 'p' && !e.ctrlKey && !e.metaKey) {
-        if (!isTyping) {
-            e.preventDefault();
-            window.location.href = '{{ route("admin.products.index") }}';
-        }
-    }
-
-    // V key for Verification (disabled when typing)
-    if (e.key === 'v' && !e.ctrlKey && !e.metaKey) {
-        if (!isTyping) {
-            e.preventDefault();
-            window.location.href = '{{ route("admin.verification-requests.index") }}';
-        }
-    }
-
-});
+        // Uncomment to debug theme issues
+        // debugTheme();
     </script>
 
     @yield('scripts')

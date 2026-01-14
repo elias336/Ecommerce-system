@@ -576,40 +576,43 @@
         </table>
     </div>
 
-    {{-- CUSTOM PAGINATION --}}
-    @if($categories->count() > 0)
-        <div class="custom-pagination">
-            {{-- Previous Page Button --}}
-            @if($categories->currentPage() > 1)
-                <a href="{{ $categories->appends(request()->except('page'))->previousPageUrl() }}?per_page={{ request('per_page', 10) }}" class="page-btn">
-                    <i class="fas fa-chevron-left"></i> Previous
-                </a>
-            @else
-                <span class="page-btn disabled">
-                    <i class="fas fa-chevron-left"></i> Previous
-                </span>
-            @endif
+   @if($categories->hasPages())
+    <div class="custom-pagination">
 
-            {{-- Page Info --}}
-            <span class="page-info">
-                Page {{ $categories->currentPage() }} of {{ $categories->lastPage() }}
-                (Showing {{ ($categories->currentPage() - 1) * $categories->perPage() + 1 }}
-                to {{ min($categories->currentPage() * $categories->perPage(), $categories->total()) }}
-                of {{ $categories->total() }} categories)
+        {{-- Previous --}}
+        @if($categories->onFirstPage())
+            <span class="page-btn disabled">
+                <i class="fas fa-chevron-left"></i> Previous
             </span>
+        @else
+            <a href="{{ $categories->appends(request()->query())->previousPageUrl() }}"
+               class="page-btn">
+                <i class="fas fa-chevron-left"></i> Previous
+            </a>
+        @endif
 
-            {{-- Next Page Button --}}
-            @if($categories->hasMorePages())
-                <a href="{{ $categories->appends(request()->except('page'))->nextPageUrl() }}?per_page={{ request('per_page', 10) }}" class="page-btn">
-                    Next <i class="fas fa-chevron-right"></i>
-                </a>
-            @else
-                <span class="page-btn disabled">
-                    Next <i class="fas fa-chevron-right"></i>
-                </span>
-            @endif
-        </div>
-    @endif
+        {{-- Page Info --}}
+        <span class="page-info">
+            Page {{ $categories->currentPage() }} of {{ $categories->lastPage() }}
+            (Showing {{ $categories->firstItem() }} to {{ $categories->lastItem() }}
+            of {{ $categories->total() }} categories)
+        </span>
+
+        {{-- Next --}}
+        @if($categories->hasMorePages())
+            <a href="{{ $categories->appends(request()->query())->nextPageUrl() }}"
+               class="page-btn">
+                Next <i class="fas fa-chevron-right"></i>
+            </a>
+        @else
+            <span class="page-btn disabled">
+                Next <i class="fas fa-chevron-right"></i>
+            </span>
+        @endif
+
+    </div>
+@endif
+
 
 </div>
 
